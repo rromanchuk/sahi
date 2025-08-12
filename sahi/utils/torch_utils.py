@@ -69,7 +69,7 @@ def select_device(device: Optional[str] = None) -> "torch.device":
 
     if not cpu and not mps and torch.cuda.is_available() and valid_cuda_id:  # prefer GPU if available
         arg = "cuda:" + (device if int(device) < torch.cuda.device_count() else "0")
-    elif mps and getattr(torch, "has_mps", False) and torch.backends.mps.is_build():  # prefer MPS if available
+    elif mps and getattr(torch, "has_mps", False) and torch.backends.mps.is_built():  # prefer MPS if available
         arg = "mps"
     else:  # revert to CPU
         arg = "cpu"
